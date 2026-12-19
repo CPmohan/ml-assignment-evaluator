@@ -1,0 +1,3 @@
+import fs from 'node:fs/promises'; import { FileBlob, PresentationFile } from 'file:///C:/Users/kisho/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/@oai/artifact-tool/dist/artifact_tool.mjs';
+const p=await PresentationFile.importPptx(await FileBlob.load('C:/Users/kisho/Downloads/Final ppt version 1.pptx')); let out={};
+for(const sn of [16,30,31,32,33]) {const t=p.slides.items[sn].tables.items[0]; const cols=sn===16?5:sn===33?5:10;out[sn+1]=Array.from({length:t.rows.length},(_,r)=>Array.from({length:cols},(_,c)=>t.getCell(r,c)?.value));} await fs.writeFile('C:/Users/kisho/ml_assignment_evaluator/.ppt-inspect/cells.json',JSON.stringify(out,null,2)); console.log(JSON.stringify(out));

@@ -33,7 +33,8 @@ def main() -> None:
     load_dotenv(ROOT / ".env")
     rubric = json.loads(args.rubric.read_text(encoding="utf-8"))
     with pymupdf.open(pdf_path) as document:
-        pages = [{"page": number, "text": page.get_text("text").strip()}
+        pages = [{"page": number, "text": page.get_text("text").strip(),
+              "image_count": len(page.get_images(full=True))}
                  for number, page in enumerate(document, start=1)]
     if not any(page["text"] for page in pages):
         raise SystemExit("No selectable PDF text was found. OCR is not enabled; review or OCR this PDF first.")
@@ -52,7 +53,10 @@ def main() -> None:
         "ai_provisional_total": total,
         "total_possible": possible,
         "criteria": results,
-        "visual_review_required_pages": [page["page"] for page in pages if len(page["text"]) < 40],
+        "visual_review_required_pages": [
+            page["page"] for page in pages
+            if len(page["text"]) < 40 or page.get("image_count", 0) > 0
+        ],
     }
 
     content_id = hashlib.sha256(pdf_path.read_bytes()).hexdigest()[:12]

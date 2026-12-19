@@ -6,7 +6,7 @@
     {
       "id": "Q1",
       "name": "Dataset understanding",
-      "max_marks": 1,
+      "max_marks": 2,
       "expected_evidence": [
         "Number of samples",
         "Number of input variables",
@@ -18,7 +18,7 @@
     {
       "id": "Q2",
       "name": "Scatter-plot analysis and predictor selection",
-      "max_marks": 4,
+      "max_marks": 2,
       "expected_evidence": [
         "Scatter plots for X1, X2, X3 and X4 against Y",
         "Selected predictor",
@@ -29,7 +29,7 @@
     {
       "id": "Q3",
       "name": "Number of samples",
-      "max_marks": 1,
+      "max_marks": 2,
       "expected_answer": "414",
       "expected_evidence": [
         "Code or calculation identifying the number of samples",
@@ -40,7 +40,7 @@
     {
       "id": "Q4",
       "name": "Train/test split",
-      "max_marks": 1,
+      "max_marks": 2,
       "expected_evidence": [
         "Train/test split code or equivalent evidence",
         "Reported split ratio"
@@ -50,7 +50,7 @@
     {
       "id": "Q5",
       "name": "Regression model evaluation",
-      "max_marks": 3,
+      "max_marks": 2,
       "expected_evidence": [
         "MAE",
         "MSE",

@@ -1,0 +1,3 @@
+import util from 'node:util'; import { FileBlob, PresentationFile } from 'file:///C:/Users/kisho/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/@oai/artifact-tool/dist/artifact_tool.mjs';
+const p=await PresentationFile.importPptx(await FileBlob.load('C:/Users/kisho/Downloads/Final ppt version 1.pptx'));
+for(const sn of [16,30,31,32,33]) {const t=p.slides.items[sn].tables.items[0]; console.log('SLIDE',sn+1,'table data',util.inspect(t.data,{depth:2})); console.log('rowlen',t.rows.length,'collen',t.columns.length); const cell=t.getCell(0,0); console.log('cell',util.inspect(cell,{depth:5}),'cell.value',cell.value,'cell.text',cell.text?.toString?.());}
